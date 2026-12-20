@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>GMFM-66 채점</title>
+<meta name="claude:search" content="GMFM-66 대동작기능평가 채점 및 기록 저장 도구. Item Set 1~4를 고르고 문항을 0~3점 또는 NT로 채점하며, 결과를 저장해 나중에 문항별 점수를 다시 볼 수 있다. 아이폰용 체크리스트.">
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mu:#6b7480;--ac:#2563eb;--acb:#dbe7ff;--bd:#e1e5ea;--dg:#b42318;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111418;--card:#1c2127;--tx:#eceff3;--mu:#98a2b0;--ac:#6ea0ff;--acb:#22375e;--bd:#2c343d;--dg:#ff8a7a}}
+:root[data-theme="dark"]{--bg:#111418;--card:#1c2127;--tx:#eceff3;--mu:#98a2b0;--ac:#6ea0ff;--acb:#22375e;--bd:#2c343d;--dg:#ff8a7a}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:16px/1.4 -apple-system,"Apple SD Gothic Neo",sans-serif;padding-bottom:40px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 12px;border-bottom:1px solid var(--bd);z-index:5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.hr{display:flex;justify-content:space-between;align-items:center;gap:8px}
+button{font:inherit;color:var(--tx)}
+.sm{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:6px 10px;font-size:14px}
+.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
+.dg{color:var(--dg)}
+.wrap{padding:12px}
+.big{display:block;width:100%;text-align:left;border:1px solid var(--bd);background:var(--card);border-radius:14px;padding:16px;margin:10px 0;font-size:18px;font-weight:600}
+.big small{display:block;color:var(--mu);font-weight:400;font-size:14px}
+input{width:100%;font:inherit;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);margin:6px 0}
+h2{font-size:15px;color:var(--ac);margin:18px 2px 6px}
+.it{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px;margin:8px 0}
+.it.done{border-color:var(--ac)}
+.t{font-weight:600;margin-bottom:6px;font-size:15px}.t b{color:var(--ac)}
+.o{display:flex;gap:8px;width:100%;text-align:left;border:1px solid var(--bd);background:transparent;border-radius:10px;padding:9px 10px;margin:4px 0;font-size:14px}
+.o i{font-style:normal;font-weight:700;min-width:16px}
+.o.on{background:var(--acb);border-color:var(--ac)}
+.nt{border:1px solid var(--bd);background:transparent;border-radius:10px;padding:6px 14px;font-size:14px;margin-top:4px}
+.nt.on{background:var(--mu);color:var(--bg);border-color:var(--mu)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+td,th{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left;font-size:14px}
+td:last-child{text-align:right}
+.rec{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin:8px 0}
+.mu{color:var(--mu);font-size:13px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;display:none}
+</style></head><body>
+<div id="app"></div><div id="toast"></div>
+<script>
+var D=[[2,"SUP: 손을 중앙으로 가져와 다른 손의 손가락을 만진다","몸의 중앙으로 두 손을 가져가기 시작","두 손을 앞으로 가져가나 손가락을 잡지 못함",""],
+[6,"SUP: R 팔과 손이 정중선을 지나 앞의 물건을 만진다","정중선 쪽으로 뻗기 시작","뻗기는 하나 정중선을 넘지 못함",""],
+[7,"SUP: L 팔과 손이 정중선을 지나 앞의 물건을 만진다","정중선 쪽으로 뻗기 시작","뻗기는 하나 정중선을 넘지 못함",""],
+[10,"PR: 머리를 수직으로 들어올린다","시작하지만 턱이 매트에 닿아 있음","머리·턱이 매트와 떨어졌지만 90도 미만",""],
+[18,"SUP: 평가자의 손을 잡고 머리를 조절하며 스스로 끌어당겨 앉는다","당길 때 머리조절 시작","머리조절을 하고 시도하려는 움직임이 있음",""],
+[21,"SIT ON MAT: 치료사가 가슴을 지지한 상태에서 고개를 들어 3초간 유지","들어올리기 시작","들어올려서 3초 이하 유지",""],
+[22,"SIT ON MAT: 치료사가 가슴을 지지한 상태에서 고개를 정중앙에 두고 10초간 유지","들어올리기 시작","들어올려서 10초 이하 유지",""],
+[23,"SIT ON MAT: 양팔로 바닥을 짚고 5초간 유지","1초 미만 앉은 자세","1~4초 앉은 자세",""],
+[24,"SIT ON MAT: 양팔로 바닥을 짚지 않고 3초간 유지","한 손으로 짚고 앉은 자세 유지","짚지 않고 3초 미만 유지",""],
+[25,"SIT ON MAT: 앞으로 기울여 장난감을 만지고 바로 똑바로 앉는다 (팔로 짚지 않고)","기울이지만 똑바로 앉지 못함","기울인 후 손을 짚고 원위치로 옴",""],
+[26,"SIT ON MAT: R 45° 뒤에 있는 장난감을 만지고 제자리로 온다","팔을 뻗지만 닿지 못함","팔을 뒤로 뻗지만 만지지 못하고 제자리로 옴",""],
+[27,"SIT ON MAT: L 45° 뒤에 있는 장난감을 만지고 제자리로 온다","팔을 뻗지만 닿지 못함","팔을 뒤로 뻗지만 만지지 못하고 제자리로 옴",""],
+[30,"SIT ON MAT: 조심스럽게 몸을 낮추고 엎드린다","몸을 낮춰서 엎드리기 시작","몸을 낮추지만 쓰러지듯 엎드림","완전히 수행 (천천히 엎드림)"],
+[31,"SIT ON MAT WITH FEET IN FRONT: R 쪽으로 네발기기 자세를 취한다","몸을 돌려 자세를 바꾸기 시작","몸을 돌려 부분적으로 수행",""],
+[32,"SIT ON MAT WITH FEET IN FRONT: L 쪽으로 네발기기 자세를 취한다","몸을 돌려 자세를 바꾸기 시작","몸을 돌려 부분적으로 수행",""],
+[34,"SIT ON BENCH: 양팔과 양다리의 지지 없이 10초간 유지","손과 발로 바닥을 지지하여 10초 유지","발로 바닥을 지지하여 10초 유지",""],
+[35,"STD: 몸을 돌려 작은 의자에 앉는다","앉으려고 한다","앉는 동작을 부분적으로 수행",""],
+[36,"ON THE FLOOR: 몸을 일으켜 세워 작은 의자에 앉는다","앉으려고 한다","부분적으로 수행",""],
+[37,"ON THE FLOOR: 몸을 일으켜 세워 큰 의자에 앉는다","앉으려고 한다","부분적으로 수행",""],
+[39,"4 POINT: 손과 무릎으로 체중을 지지하여 10초간 유지","3초 미만 유지","3~9초 유지",""],
+[40,"4 POINT: 앉는 자세를 취하고 손을 짚지 않는다","앉은 자세를 취하려 한다","팔로 바닥을 짚고 앉은 자세를 취함",""],
+[41,"PR: 네발기기 자세를 취한다","네발기기 자세를 시작","부분적으로 수행",""],
+[42,"4 POINT: R 팔을 어깨 높이 이상으로 뻗는다","앞으로 뻗으려 한다","앞으로 뻗는 동작을 부분적으로 수행","어깨 높이 이상 완전히 수행"],
+[43,"4 POINT: L 팔을 어깨 높이 이상으로 뻗는다","앞으로 뻗으려 한다","앞으로 뻗는 동작을 부분적으로 수행","어깨 높이 이상 완전히 수행"],
+[44,"4 POINT: 기거나 끌어서 1.8m 앞으로 간다","네발기기/토끼뛰기로 60cm 미만","네발기기/토끼뛰기로 60cm~1.5m",""],
+[45,"4 POINT: 팔다리를 교대로 움직여 1.8m 앞으로 간다","교대로 60cm 미만","교대로 60cm~1.8m",""],
+[46,"4 POINT: 손과 무릎/발로 4계단 기어 올라간다","1계단 올라감","2~3계단 올라감",""],
+[48,"SIT ON MAT: 팔을 이용해 무릎서기 후, 잡지 않고 10초간 유지","자세를 취해주면 의자를 붙잡고 10초 유지","스스로 자세를 취하며 의자를 붙잡고 10초 유지",""],
+[51,"HIGH KN: 팔을 이용하지 않고 무릎서기로 10걸음","두 손을 잡고 10걸음","한 손을 잡고 10걸음","잡지 않고 10걸음"],
+[52,"ON THE FLOOR: 큰 의자를 잡고 일어난다","잡고 일어서려 한다","잡고 일어서는 동작을 부분적으로 수행",""],
+[53,"STD: 아무것도 잡지 않고 서서 3초간 유지","두 손으로 잡고 3초 유지","한 손으로 잡고 3초 유지",""],
+[54,"STD: 한 손으로 의자를 잡은 후 R 발을 들고 3초간 유지","두 손으로 잡고 3초 미만 유지","두 손으로 잡고 3초 유지","한 손으로 잡고 3초 유지"],
+[55,"STD: 한 손으로 의자를 잡은 후 L 발을 들고 3초간 유지","두 손으로 잡고 3초 미만 유지","두 손으로 잡고 3초 유지",""],
+[56,"STD: 아무것도 잡지 않고 서서 20초간 유지","3초 미만 수행","3~19초 수행",""],
+[57,"STD: 잡지 않고 L 발을 들고 R 발로 서서 10초간 유지","3초 미만 수행","3~9초 수행",""],
+[58,"STD: 잡지 않고 R 발을 들고 L 발로 서서 10초간 유지","3초 미만 수행","3~9초 수행",""],
+[59,"SIT ON SMALL BENCH: 아무것도 잡지 않고 일어선다","일어서기를 시작","팔로 의자를 잡고 일어섬",""],
+[60,"HIGH KN: 손을 짚지 않고 R 무릎을 짚고 L 발을 앞으로 하여 일어선다","일어서기를 시작","팔을 사용하여 일어섬",""],
+[61,"HIGH KN: 손을 짚지 않고 L 무릎을 짚고 R 발을 앞으로 하여 일어선다","일어서기를 시작","팔을 사용하여 일어섬",""],
+[62,"STD: 팔을 사용하지 않고 바닥에 조심스럽게 앉는다","몸을 낮추나 털썩 주저앉음","두 팔로 잡고 바닥에 조심스럽게 앉음",""],
+[63,"STD: 팔을 사용하지 않고 쪼그려 앉는다","쪼그려 앉기 시작","팔을 사용하여 쪼그려 앉음",""],
+[64,"STD: 바닥의 물건을 잡은 후 아무것도 잡지 않고 일어선다","바닥의 물건을 주우려 한다","한 손을 짚고 물건을 잡은 후 일어섬",""],
+[65,"STD, 2 HANDS ON LARGE BENCH: R 방향으로 5걸음 옮긴다","걸음을 옮기려 하나 한 걸음도 못 옮김","옆으로 1~4걸음 옮김","5걸음 옮김"],
+[66,"STD, 2 HANDS ON LARGE BENCH: L 방향으로 5걸음 옮긴다","걸음을 옮기려 하나 한 걸음도 못 옮김","옆으로 1~4걸음 옮김","5걸음 옮김"],
+[67,"STD, 2 HANDS HELD: 앞으로 10걸음 걷는다","두 손을 잡고 3걸음 미만","두 손을 잡고 3~9걸음","두 손을 잡고 10걸음"],
+[68,"STD, 1 HAND HELD: 앞으로 10걸음 걷는다","한 손을 잡고 3걸음 미만","한 손을 잡고 3~9걸음","한 손을 잡고 10걸음"],
+[69,"STD: 앞으로 10걸음 걷는다","3걸음 미만","3~9걸음","10걸음"],
+[70,"STD: 앞으로 10걸음 걷고 180° 턴하여 돌아온다","10걸음 걷고 멈추지만 회전하지 못함","10걸음 걷고 멈추지만 180도 미만 회전",""],
+[71,"STD: 뒤로 10걸음 걷는다","3걸음 미만","3~9걸음","10걸음"],
+[72,"STD: 양손으로 큰 물건을 들고 앞으로 10걸음 걷는다","한 손으로 작은 물건을 들고 10걸음","두 손으로 작은 물건을 들고 10걸음","두 손으로 큰 물건을 들고 10걸음"],
+[73,"STD: 20cm 떨어진 두 평행선 사이를 멈추지 않고 앞으로 10걸음","3걸음 미만","3~9걸음",""],
+[74,"STD: 폭 2cm 직선 위를 멈추지 않고 앞으로 10걸음","3걸음 미만","3~9걸음",""],
+[75,"STD: 무릎높이의 막대를 R 발로 넘는다","5~7.5cm 높이 막대를 넘음","종아리 중간 높이 막대를 넘음",""],
+[76,"STD: 무릎높이의 막대를 L 발로 넘는다","5~7.5cm 높이 막대를 넘음","종아리 중간 높이 막대를 넘음",""],
+[77,"STD: 4.5m를 달려갔다가 멈춰서고 돌아선다","빠르게 걸으면서 달리기 시작","4.5m 미만 달림",""],
+[78,"STD: R 발로 공을 찬다","발을 들지만 차지 못함","공을 차지만 넘어짐",""],
+[79,"STD: L 발로 공을 찬다","발을 들지만 차지 못함","공을 차지만 넘어짐",""],
+[80,"STD: 양발로 동시에 30cm 높이를 뛴다","5cm 미만, 두 발 동시 착지","5~29cm, 두 발 동시 착지","30cm 이상, 두 발 동시 착지"],
+[81,"STD: 양발로 동시에 앞으로 30cm를 뛴다","5cm 미만, 두 발 동시 착지","5~29cm, 두 발 동시 착지","30cm 이상, 두 발 동시 착지"],
+[82,"STD ON R FOOT: 60cm 원 안에서 R 발로 10번 껑충 뛴다","3회 미만","3~9회","연속 10회 이상"],
+[83,"STD ON L FOOT: 60cm 원 안에서 L 발로 10번 껑충 뛴다","3회 미만","3~9회","연속 10회 이상"],
+[84,"STD, HOLDING 1 RAIL: 난간을 잡고 두발 교대로 4계단 올라간다","항상 같은 발로 2계단","4계단 올라가나 항상 같은 발은 아님",""],
+[85,"STD, HOLDING 1 RAIL: 난간을 잡고 두발 교대로 4계단 내려간다","항상 같은 발로 2계단","4계단 내려가나 항상 같은 발은 아님",""],
+[86,"STD: 아무것도 잡지 않고 두발 교대로 4계단 올라간다","같은 발로 2계단","4계단 올라가나 항상 같은 발은 아님",""],
+[87,"STD: 아무것도 잡지 않고 두발 교대로 4계단 내려간다","같은 발로 2계단","4계단 내려가나 항상 같은 발은 아님",""],
+[88,"STD ON 15cm STEP: 두발을 동시에 뛰어 내려온다","뛰어내리나 넘어짐","넘어지지 않으려고 양손으로 바닥을 짚음",""]];var M={};D.forEach(function(d){M[d[0]]=d});
+var S={1:[2,6,7,10,18,21,22,23,24,25,26,27,30,34,39],
+2:[6,7,18,23,24,25,26,27,30,31,32,34,35,36,39,40,41,42,43,44,45,46,48,52,65,66,67,68,69],
+3:[23,25,30,31,32,34,35,36,37,39,40,42,43,45,46,48,51,52,53,54,55,56,57,58,59,64,65,66,67,68,69,70,71,72,77,78,79,80,85],
+4:[23,57,58,60,61,62,63,67,73,74,75,76,77,80,81,82,83,84,85,86,87,88]};
+var AR=[["A. Lying & Rolling",1,17],["B. Sitting",18,37],["C. Crawling & Kneeling",38,51],["D. Standing",52,64],["E. Walking, Running & Jumping",65,88]];
+var st={view:"home",set:0,sc:{},name:"",date:"",rid:null},recs=[],db=null,uid=null,viewRec=null,delId=null;
+var app=document.getElementById("app");
+function kids(){try{return(JSON.parse(lget("gas-tracker-v1")||"{}").list||[]).map(function(c){return c.name})}catch(e){return[]}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function lget(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lset(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function draft(){lset("gmfm66draft",JSON.stringify({set:st.set,sc:st.sc,name:st.name,date:st.date,rid:st.rid}))}
+function toast(t){var e=document.getElementById("toast");e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},1800)}
+function calc(set,sc){var t=0,m=0,d=0;S[set].forEach(function(n){var v=sc[n];if(v!==undefined)d++;if(v!=="N"){m+=3;if(typeof v==="number")t+=v}});return{t:t,m:m,d:d}}
+function path(){return"data/users/"+uid+"/records"}
+async function loadRecs(){
+ if(db&&uid){try{var s=await db.collection(path()).get();recs=s.docs.map(function(d){var x=d.data()||{};x.id=d.id;try{x.sc=JSON.parse(x.sc)}catch(e){x.sc={}}return x});}catch(e){recs=[]}}
+ else{try{recs=JSON.parse(lget("gmfm66recs")||"[]")}catch(e){recs=[]}}
+ recs.sort(function(a,b){return(b.ts||0)-(a.ts||0)})}
+async function saveRec(){
+ var c=calc(st.set,st.sc),id=st.rid||("r"+Date.now());st.rid=id;
+ var o={name:st.name||"",date:st.date||"",set:st.set,sc:JSON.stringify(st.sc),t:c.t,m:c.m,ts:Date.now()};
+ try{
+  if(db&&uid){await db.collection(path()).doc(id).set(o)}
+  else{var a=[];try{a=JSON.parse(lget("gmfm66recs")||"[]")}catch(e){}a=a.filter(function(x){return x.id!==id});var p=JSON.parse(JSON.stringify(o));p.id=id;p.sc=st.sc;a.push(p);lset("gmfm66recs",JSON.stringify(a))}
+  draft();toast(db&&uid?"저장했습니다":"이 기기에 저장했습니다")}catch(e){toast("저장하지 못했습니다. 다시 시도하세요")}}
+async function delRec(id){
+ try{if(db&&uid){await db.collection(path()).doc(id).delete()}else{var a=JSON.parse(lget("gmfm66recs")||"[]").filter(function(x){return x.id!==id});lset("gmfm66recs",JSON.stringify(a))}}catch(e){toast("삭제하지 못했습니다")}
+ delId=null;viewRec=null;await loadRecs();st.view="recs";render()}
+function go(v){st.view=v;window.scrollTo(0,0);render()}
+function pick(k){st.set=k;st.sc={};st.rid=null;draft();go("score")}
+function setSc(n,v){var y=window.scrollY;if(st.sc[n]===v)delete st.sc[n];else st.sc[n]=v;draft();render();window.scrollTo(0,y)}
+function newAsm(){st.set=0;st.sc={};st.rid=null;go("home")}
+async function openRecs(){await loadRecs();viewRec=null;delId=null;go("recs")}
+function edit(id){var r=recs.filter(function(x){return x.id===id})[0];if(!r)return;st.set=r.set;st.sc=r.sc;st.name=r.name;st.date=r.date;st.rid=r.id;draft();go("score")}
+function resetSc(){if(st.confirmReset){st.sc={};st.confirmReset=false;draft();render()}else{st.confirmReset=true;render()}}
+function itemTable(set,sc){var h='<table>';S[set].forEach(function(n){var v=sc[n];h+='<tr><td>'+n+'번</td><td>'+(v===undefined?"-":v==="N"?"NT":v)+'</td></tr>'});return h+'</table>'}
+function areaTable(set,sc){var h='<table>';AR.forEach(function(a){var L=S[set].filter(function(n){return n>=a[1]&&n<=a[2]});if(!L.length)return;var s=0,m=0;L.forEach(function(n){var v=sc[n];if(v==="N")return;m+=3;if(typeof v==="number")s+=v});h+='<tr><td>'+a[0].charAt(0)+' ('+L.length+'문항)</td><td>'+s+' / '+m+'</td></tr>'});var c=calc(set,sc);return h+'<tr><th>합계</th><th style="text-align:right">'+c.t+' / '+c.m+'</th></tr></table>'}
+function render(){
+ if(st.view==="home"){
+  var h='<div class="wrap"><h1 style="font-size:22px;margin:8px 0">GMFM-66 채점</h1><input id="nm" list="kids" placeholder="아동 이름 (선택)" autocomplete="off"><datalist id="kids">'+kids().map(function(k){return'<option value="'+esc(k)+'">'}).join("")+'</datalist><input id="dt" type="date"><p class="mu" style="margin:14px 0 0">Item Set을 먼저 선택하세요</p>';
+  [1,2,3,4].forEach(function(k){h+='<button class="big" onclick="pick('+k+')">Item Set '+k+'<small>'+S[k].length+'문항</small></button>'});
+  h+='<button class="big" onclick="openRecs()">저장된 기록 보기<small>이전 평가와 문항별 점수</small></button>';
+  var dr=null;try{dr=JSON.parse(lget("gmfm66draft")||"null")}catch(e){}
+  if(dr&&dr.set&&Object.keys(dr.sc||{}).length){h+='<button class="big" onclick="resume()">이어서 채점<small>Set '+dr.set+' · '+Object.keys(dr.sc).length+'문항 입력됨</small></button>'}
+  app.innerHTML=h+'</div>';
+  var n=document.getElementById("nm"),d=document.getElementById("dt");n.value=st.name||"";d.value=st.date||"";
+  n.oninput=function(){st.name=n.value};d.oninput=function(){st.date=d.value};return}
+ if(st.view==="recs"){
+  var h='<header><div class="hr"><b>저장된 기록</b><button class="sm" onclick="go(\'home\')">처음으로</button></div></header><div class="wrap">';
+  if(viewRec){var r=viewRec;h+='<button class="sm" onclick="viewRec=null;delId=null;render()">← 목록</button><h2>'+esc(r.name||"이름 없음")+' · '+esc(r.date||"날짜 없음")+' · Set '+r.set+'</h2>'+areaTable(r.set,r.sc)+'<h2>문항별 점수</h2>'+itemTable(r.set,r.sc)+'<p style="display:flex;gap:8px;margin-top:14px"><button class="sm pri" onclick="edit(\''+esc(r.id)+'\')">이어서 수정</button>';
+   h+=delId===r.id?'<button class="sm dg" onclick="delRec(\''+esc(r.id)+'\')">정말 삭제</button>':'<button class="sm dg" onclick="delId=\''+esc(r.id)+'\';render()">삭제</button>';
+   h+='</p>'}
+  else if(!recs.length)h+='<p class="mu">저장된 기록이 없습니다. 채점 후 저장 버튼을 누르세요.</p>';
+  else recs.forEach(function(r){var tt=r.date||(r.ts?new Date(r.ts).toISOString().slice(0,10):"");h+='<button class="rec big" style="font-size:16px" onclick="viewRec=recs.filter(function(x){return x.id===\''+esc(r.id)+'\'})[0];render()">'+esc(r.name||"이름 없음")+' · Set '+r.set+'<small>'+esc(tt)+' · 합계 '+r.t+' / '+r.m+'</small></button>'});
+  h+='<p class="mu">'+(db&&uid?"계정에 저장됩니다.":"이 기기(브라우저)에만 저장됩니다.")+'</p></div>';app.innerHTML=h;return}
+ var ids=S[st.set],c=calc(st.set,st.sc);
+ var h='<header><div class="hr"><b>Set '+st.set+' · '+c.d+'/'+ids.length+' · '+c.t+'점</b><span><button class="sm pri" onclick="saveRec()">저장</button> <button class="sm" onclick="go(\'home\')">나가기</button></span></div></header><div class="wrap">';
+ if(st.name||st.date)h+='<div class="mu">'+esc(st.name)+' '+esc(st.date)+'</div>';
+ AR.forEach(function(a){var L=ids.filter(function(n){return n>=a[1]&&n<=a[2]});if(!L.length)return;
+  h+='<h2>'+a[0]+'</h2>';
+  L.forEach(function(n){var d=M[n],v=st.sc[n];
+   h+='<div class="it'+(v!==undefined?' done':'')+'"><div class="t"><b>'+n+'.</b> '+d[1]+'</div>';
+   var q=["시작하지 못한다",d[2],d[3],d[4]||"완전히 수행"];
+   for(var i=0;i<4;i++)h+='<button class="o'+(v===i?' on':'')+'" onclick="setSc('+n+','+i+')"><i>'+i+'</i><span>'+q[i]+'</span></button>';
+   h+='<button class="nt'+(v==="N"?' on':'')+'" onclick="setSc('+n+',\'N\')">NT (미실시)</button></div>'})});
+ h+='<h2>영역별 요약</h2>'+areaTable(st.set,st.sc)+'<h2>문항별 점수</h2>'+itemTable(st.set,st.sc);
+ h+='<p style="display:flex;gap:8px;margin-top:14px"><button class="sm pri" style="flex:1;padding:12px" onclick="saveRec()">결과 저장</button><button class="sm dg" onclick="resetSc()">'+(st.confirmReset?'정말 초기화':'점수 초기화')+'</button></p><p class="mu">미채점은 0점으로 계산되고 NT는 분모에서 제외됩니다. GMFM-66 점수는 이 원점수를 GMAE 소프트웨어에 입력해 산출하세요.</p></div>';
+ app.innerHTML=h}
+function resume(){var dr=JSON.parse(lget("gmfm66draft"));st.set=dr.set;st.sc=dr.sc;st.name=dr.name||"";st.date=dr.date||"";st.rid=dr.rid||null;go("score")}
+render();
+</script></body></html>
