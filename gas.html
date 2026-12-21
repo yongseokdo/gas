@@ -99,7 +99,7 @@ const last=[...ts.slice(1)].reverse().find(v=>v!==null)??null;
 const tAll=ts.filter(v=>v!==null),lo=Math.floor(Math.min(30,...tAll)/10)*10,hi=Math.ceil(Math.max(70,...tAll)/10)*10;
 let h=`<section><h2>${E(c.name)} 요약</h2>기초선 <span class="big">${f(base)}</span> 최근 <span class="big">${f(last)}</span> 변화 <span class="big">${last===null||base===null?"-":(last>=base?"+":"")+f(last-base)}</span>
 <div>${chart(L,ts,lo,hi,50,"기대 달성 50")}</div><label>평가 주기 <select data-p="cycle">${[["","미설정"],[4,"4주"],[8,"8주"],[12,"12주"],[16,"16주"]].map(([k,n])=>`<option value="${k}" ${String(c.cycle??"")===String(k)?"selected":""}>${n}</option>`).join("")}</select></label>${(()=>{const d=c.ses.at(-1)?.date;if(!c.cycle||!d)return"";const x=new Date(d);x.setDate(x.getDate()+7*c.cycle);const n=Math.round((x-new Date(today()))/864e5);return`<b>다음 평가 ${x.toLocaleDateString("sv")} (${n>=0?"D-"+n:"D+"+-n})</b> `})()}<label><input type="checkbox" data-p="weighted" ${c.weighted?"checked":""}> 가중치(중요도×난이도) 적용</label><div class="sub">모든 목표를 채점한 회차만 T점수를 계산합니다.</div></section>`;
-h+=`<section><h2>목표 설정 (권장 3~4개)</h2>${c.goals.map((g,i)=>`<div class="goal"><b>목표 ${i+1}</b> <label class="w">SMART 목표 ${inp(`goals.${i}.t`,g.t,"예: 8주 안에 지지 없이 한 발로 5초 서기")}</label>
+h+=`<section><h2>목표 설정 (권장 3~4개)</h2>${c.goals.map((g,i)=>`<div class="goal"><b>목표 ${i+1}</b> <button data-a="rmg" data-i="${i}">목표 삭제</button> <label class="w">SMART 목표 ${inp(`goals.${i}.t`,g.t,"예: 8주 안에 지지 없이 한 발로 5초 서기")}</label>
 <label>중요도 ${sel(`goals.${i}.imp`,g.imp,[[1,1],[2,2],[3,3]])}</label><label>난이도 ${sel(`goals.${i}.dif`,g.dif,[[1,1],[2,2],[3,3]])}</label><label>기초선 ${sel(`goals.${i}.base`,g.base,[[-1,"-1 일부 가능"],[-2,"-2 기능 없음"]])}</label>
 <div><label>측정 단위 ${inp(`goals.${i}.unit`,g.unit,"초, 회, %","n")}</label><label>처음 값 ${inp(`goals.${i}.bv`,g.bv,"처음","n","number")}</label><label>목표 값 ${inp(`goals.${i}.tv`,g.tv,"목표","n","number")}</label></div>
 <details class="np"><summary>단계별 기준 작성</summary>${names.map((n,k)=>`${n}${inp(`goals.${i}.lv.${k}`,g.lv[k],n+" 기준")}`).join("")}</details></div>`).join("")}<button data-a="goal">목표 추가</button></section>`;
@@ -113,6 +113,7 @@ $("app").onchange=e=>{const p=e.target.dataset.p;if(!p)return;const k=p.split(".
 $("app").onclick=async e=>{const a=e.target.dataset.a,c=child();if(!a)return;
 if(a==="goal"){if(c.goals.length>=6)return ask("목표는 6개까지입니다.","info");c.goals.push(newGoal())}
 if(a==="ses")c.ses.push({date:today(),s:[],v:[],m:[]});
+if(a==="rmg"){const i=+e.target.dataset.i;if(c.goals.length<=1)return ask("목표는 최소 1개가 필요합니다.","info");if(!await ask("목표 "+(i+1)+"을(를) 삭제할까요? 이 목표의 평가 기록도 함께 삭제됩니다."))return;c.goals.splice(i,1);c.ses.forEach(x=>{x.s.splice(i,1);x.v.splice(i,1);x.m.splice(i,1)})}
 if(a==="rm"){const j=e.target.dataset.j;if(!await ask("이 회차를 삭제할까요?"))return;c.ses.splice(j,1)}
 save();render()};
 const push=c=>{db.list.push(c);db.cur=db.list.length-1;save();render()};
