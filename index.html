@@ -2,63 +2,104 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex"><title>아동 평가 기록 관리</title>
 <style>
-:root{--navy:#10284a;--blue:#2257a8;--gold:#b08a4a;color-scheme:light}
+:root{--navy:#10284a;--blue:#2257a8;--gold:#b08a4a;--line:#e1e7f0;--sub:#5d6b80;color-scheme:light}
 *{box-sizing:border-box}html,body{height:100%;margin:0}
-body{display:flex;flex-direction:column;height:100dvh;background:#f4f6f9;font:14px/1.5 "Pretendard",system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-nav{flex:none;display:flex;align-items:center;gap:6px;background:var(--navy);border-bottom:3px solid var(--gold);padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top,0px));padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
-nav button,nav label{font:inherit;font-weight:600;min-height:40px;padding:0 14px;border:1px solid #3b5a8a;border-radius:10px;background:transparent;color:#c3d0e4;display:inline-flex;align-items:center;cursor:pointer}
-nav button.on{background:#fff;color:var(--navy);border-color:#fff}
-.sp{flex:1}
-nav .bk{font-size:13px;padding:0 10px}
-iframe{flex:1;width:100%;border:0;background:#f4f6f9;min-height:0}
-iframe[hidden]{display:none}
-@media(max-width:520px){nav .bk{display:none}#more{display:inline-flex}}
-#more{display:none}
-dialog{border:0;border-radius:14px;padding:20px;width:min(320px,88vw)}dialog::backdrop{background:rgba(16,40,74,.45)}
-dialog button{font:inherit;font-weight:600;min-height:44px;padding:0 14px;margin:6px 4px 0 0;border:1px solid #c9d3e3;border-radius:10px;background:#fff;cursor:pointer}
-dialog p{margin:0 0 6px}
+body{display:flex;flex-direction:column;height:100dvh;background:#f4f6f9;color:#1b2638;font:15px/1.5 "Pretendard",system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+header{flex:none;display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border-bottom:3px solid var(--gold);padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top,0px));padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+header b{font-size:17px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+button{font:inherit;color:inherit;cursor:pointer}
+#bk{min-height:40px;padding:0 12px;border:1px solid #3b5a8a;border-radius:10px;background:transparent;color:#c3d0e4;font-weight:600}
+main{flex:1;overflow:auto;padding:14px 12px calc(24px + env(safe-area-inset-bottom,0px));max-width:720px;width:100%;margin:0 auto}
+#fr{flex:1;min-height:0;display:none}#fr iframe{width:100%;height:100%;border:0;background:#f4f6f9}
+.big{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:16px;margin:8px 0;font-size:17px;font-weight:700;color:var(--navy)}
+.big small{display:block;color:var(--sub);font-weight:400;font-size:13.5px}
+.big:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;align-items:stretch}.row .big{flex:1}
+.x{flex:none;width:64px;margin:8px 0;border:1px solid var(--line);background:#fff;border-radius:14px;color:#b42318;font-size:14px;font-weight:600}
+.add{border-style:dashed;text-align:center;color:var(--blue)}
+h2{font-size:14px;color:var(--blue);margin:20px 2px 4px}
+.mu{color:var(--sub);font-size:13px}
+.bk{display:flex;gap:8px;margin-top:6px}.bk button,.bk label{flex:1;text-align:center;border:1px solid #c9d3e3;background:#fff;border-radius:10px;padding:10px;font-weight:600;font-size:14px;color:var(--navy)}
+dialog{border:0;border-radius:14px;padding:20px;width:min(340px,90vw);color:#1b2638}dialog::backdrop{background:rgba(16,40,74,.45)}
+dialog p{margin:0 0 8px}dialog input{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid #c9d3e3;border-radius:10px;margin:4px 0 8px}
+dialog button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;margin:4px 6px 0 0;border:1px solid #c9d3e3;border-radius:10px;background:#fff}
+dialog button.pr{background:var(--navy);color:#fff;border-color:var(--navy)}
 </style></head><body>
-<nav>
- <button data-t="gas" class="on">GAS 목표달성</button>
- <button data-t="gmfm">GMFM-66 채점</button>
- <span class="sp"></span>
- <button class="bk" id="exp">전체 백업</button>
- <label class="bk">불러오기<input type="file" id="imp" accept=".json" hidden></label>
- <button id="more" aria-label="백업 메뉴">백업</button>
-</nav>
-<iframe id="gas" src="gas.html" title="GAS 목표달성 기록"></iframe>
-<iframe id="gmfm" hidden title="GMFM-66 채점"></iframe>
-<dialog id="dlg"><p id="dm"></p><button id="d1"></button><button id="d2"></button><button id="d3">닫기</button></dialog>
+<header><button id="bk" hidden>← 뒤로</button><b id="tt">아동 선택</b></header>
+<main id="v"></main><div id="fr"></div>
+<dialog id="dlg"><p id="dm"></p><input id="di" hidden><button id="d1" class="pr"></button><button id="d3">취소</button></dialog>
 <script>
-var KEYS=["gas-tracker-v1","gmfm66recs","gmfm66draft"];
+var GK="gas-tracker-v1",MK="gmfm66recs",DK="gmfm66draft",KEYS=[GK,MK,DK];
 var $=function(i){return document.getElementById(i)};
-function show(t){
- document.querySelectorAll("nav [data-t]").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});
- ["gas","gmfm"].forEach(function(k){$(k).hidden=k!==t});
- if(t==="gmfm"){var f=$("gmfm");if(!f.getAttribute("src"))f.src="gmfm.html";else try{f.contentWindow.location.reload()}catch(e){}}
- try{history.replaceState(null,"","#"+t)}catch(e){}
-}
-document.querySelectorAll("nav [data-t]").forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+var st={name:null,tool:null,mode:null};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function gdb(){try{var d=JSON.parse(localStorage.getItem(GK));if(d&&Array.isArray(d.list))return d}catch(e){}return{list:[],cur:0}}
+function gsave(d){try{localStorage.setItem(GK,JSON.stringify(d));return true}catch(e){return false}}
+function mrecs(){try{return JSON.parse(localStorage.getItem(MK)||"[]")}catch(e){return[]}}
 function today(){return new Date().toLocaleDateString("sv")}
+function dlg(msg,okText,withInput){return new Promise(function(res){var d=$("dlg"),i=$("di"),done=false;
+ $("dm").textContent=msg;i.hidden=!withInput;i.value="";$("d1").textContent=okText||"확인";$("d1").hidden=!okText;
+ function fin(v){if(done)return;done=true;d.close();res(v)}
+ $("d1").onclick=function(){fin(withInput?i.value.trim():true)};$("d3").textContent=okText?"취소":"닫기";$("d3").onclick=function(){fin(false)};d.oncancel=function(){fin(false)};
+ d.showModal();if(withInput)i.focus()})}
+function render(){
+ var v=$("v"),fr=$("fr");
+ $("bk").hidden=!st.name;
+ if(st.tool){v.style.display="none";fr.style.display="block";$("tt").textContent=st.name+" · "+({gas:"GAS",gmfm:"GMFM-66"}[st.tool])+(st.mode==="view"?" 결과 보기":" 평가하기");return}
+ fr.style.display="none";fr.innerHTML="";v.style.display="block";
+ var d=gdb(),h="";
+ if(!st.name){
+  $("tt").textContent="아동 선택";
+  if(!d.list.length)h+='<p class="mu">등록된 아동이 없습니다. 아래에서 추가하세요.</p>';
+  var rc=mrecs();
+  d.list.forEach(function(c,i){var m=rc.filter(function(r){return r.name===c.name}).length;
+   h+='<div class="row"><button class="big" data-n="'+i+'">'+esc(c.name)+'<small>GAS '+c.ses.length+'회 · GMFM-66 '+m+'회</small></button><button class="x" data-del="'+i+'">삭제</button></div>'});
+  h+='<button class="big add" id="add">+ 아동 추가</button><h2>전체 백업</h2><div class="bk"><button id="exp">백업 저장</button><label>백업 불러오기<input type="file" id="imp" accept=".json" hidden></label></div><p class="mu">기록은 이 기기의 브라우저에만 저장됩니다. 정기적으로 백업 파일을 보관하세요.</p>';
+  v.innerHTML=h;
+  $("add").onclick=addChild;$("exp").onclick=exportAll;$("imp").onchange=importAll;
+  v.querySelectorAll("[data-n]").forEach(function(b){b.onclick=function(){st.name=d.list[+b.dataset.n].name;render()}});
+  v.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){delChild(+b.dataset.del)}});
+  return}
+ var c=d.list.filter(function(x){return x.name===st.name})[0];
+ if(!c){st.name=null;return render()}
+ var m=mrecs().filter(function(r){return r.name===c.name}).length;
+ $("tt").textContent=st.name;
+ h+='<h2>평가하기</h2><button class="big" data-t="gas" data-m="eval">GAS 목표달성 평가<small>목표 설정과 평가 회차 기록</small></button><button class="big" data-t="gmfm" data-m="eval">GMFM-66 평가<small>Item Set 선택 후 문항 채점</small></button>';
+ h+='<h2>평가 결과 보기</h2><button class="big" data-t="gas" data-m="view"'+(c.ses.length?'':' disabled')+'>GAS 결과 보기<small>'+(c.ses.length?'평가 '+c.ses.length+'회 · 회차를 선택해 평가표 확인':'기록 없음')+'</small></button><button class="big" data-t="gmfm" data-m="view"'+(m?'':' disabled')+'>GMFM-66 결과 보기<small>'+(m?'기록 '+m+'건 · 그래프와 문항별 점수':'기록 없음')+'</small></button>';
+ v.innerHTML=h;
+ v.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){openTool(b.dataset.t,b.dataset.m)}})}
+function openTool(t,m){
+ var d=gdb(),i=d.list.findIndex(function(c){return c.name===st.name});if(i<0)return;
+ d.cur=i;gsave(d);
+ st.tool=t;st.mode=m;render();
+ var f=document.createElement("iframe");
+ f.title=t;f.src=t==="gas"?"gas.html"+(m==="view"?"#report":""):"gmfm.html?child="+encodeURIComponent(st.name)+"&mode="+m;
+ $("fr").innerHTML="";$("fr").append(f)}
+$("bk").onclick=function(){if(st.tool){st.tool=null;st.mode=null}else st.name=null;render()};
+async function addChild(){
+ var n=await dlg("아동 이름 또는 식별 코드","추가",true);if(!n)return;
+ var d=gdb();if(d.list.some(function(c){return c.name===n}))return dlg("같은 이름이 이미 있습니다.");
+ d.list.push({name:n,weighted:false,goals:[{t:"",lv:["","","","",""],imp:2,dif:2,base:-1,unit:"",bv:"",tv:""}],ses:[]});
+ d.cur=d.list.length-1;
+ if(!gsave(d))return dlg("저장하지 못했습니다. 브라우저 저장 공간을 확인하세요.");
+ st.name=n;render()}
+async function delChild(i){
+ var d=gdb(),c=d.list[i];if(!c)return;
+ if(!await dlg("'"+c.name+"'의 GAS·GMFM-66 기록이 모두 삭제됩니다. 백업을 먼저 받으셨나요?","삭제"))return;
+ d.list.splice(i,1);d.cur=0;gsave(d);
+ try{localStorage.setItem(MK,JSON.stringify(mrecs().filter(function(r){return r.name!==c.name})));var dr=JSON.parse(localStorage.getItem(DK)||"null");if(dr&&dr.name===c.name)localStorage.removeItem(DK)}catch(e){}
+ render()}
 function exportAll(){
  var data={};KEYS.forEach(function(k){var v=localStorage.getItem(k);if(v!==null)data[k]=v});
  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({app:"child-records",v:1,date:today(),data:data})],{type:"application/json"}));
  a.download="아동평가_전체백업_"+today()+".json";document.body.append(a);a.click();a.remove()}
-function dlg(msg,btns){return new Promise(function(res){var d=$("dlg");$("dm").textContent=msg;
- [["d1",0],["d2",1]].forEach(function(p){var b=$(p[0]),x=btns[p[1]];b.hidden=!x;if(x){b.textContent=x;b.onclick=function(){d.close();res(p[1])}}});
- $("d3").onclick=function(){d.close();res(-1)};d.onclose=function(){res(-1)};d.showModal()})}
-$("exp").onclick=exportAll;
-$("imp").onchange=async function(e){
+async function importAll(e){
  var file=e.target.files[0];e.target.value="";if(!file)return;
  try{var o=JSON.parse(await file.text());if(!o||o.app!=="child-records"||!o.data)throw 0;
-  if(await dlg("현재 기록을 백업 내용으로 바꿀까요? 이 브라우저의 기존 기록은 사라집니다.",["바꾸기"])!==0)return;
+  if(!await dlg("현재 기록을 백업 내용으로 바꿀까요? 이 브라우저의 기존 기록은 사라집니다.","바꾸기"))return;
   KEYS.forEach(function(k){localStorage.removeItem(k)});
   Object.keys(o.data).forEach(function(k){if(KEYS.indexOf(k)>=0)localStorage.setItem(k,o.data[k])});
-  $("gas").src="gas.html";if($("gmfm").getAttribute("src"))$("gmfm").src="gmfm.html";
-  await dlg("불러왔습니다.",[]);
- }catch(x){await dlg("이 앱의 전체 백업 파일이 아닙니다.",[])}};
-$("more").onclick=async function(){
- var r=await dlg("전체 백업",["백업 저장","백업 불러오기"]);
- if(r===0)exportAll();else if(r===1)$("imp").click()};
-show(location.hash==="#gmfm"?"gmfm":"gas");
+  render();await dlg("불러왔습니다.")
+ }catch(x){await dlg("이 앱의 전체 백업 파일이 아닙니다.")}}
+render();
 </script></body></html>

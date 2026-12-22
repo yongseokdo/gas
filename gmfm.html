@@ -1,40 +1,35 @@
-<!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><title>GMFM-66 채점</title>
-<meta name="claude:search" content="GMFM-66 대동작기능평가 채점 및 기록 저장 도구. Item Set 1~4를 고르고 문항을 0~3점 또는 NT로 채점하며, 결과를 저장해 나중에 문항별 점수를 다시 볼 수 있다. 아이폰용 체크리스트.">
-<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>GMFM-66</title>
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mu:#6b7480;--ac:#2563eb;--acb:#dbe7ff;--bd:#e1e5ea;--dg:#b42318;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111418;--card:#1c2127;--tx:#eceff3;--mu:#98a2b0;--ac:#6ea0ff;--acb:#22375e;--bd:#2c343d;--dg:#ff8a7a}}
-:root[data-theme="dark"]{--bg:#111418;--card:#1c2127;--tx:#eceff3;--mu:#98a2b0;--ac:#6ea0ff;--acb:#22375e;--bd:#2c343d;--dg:#ff8a7a}
-*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:16px/1.4 -apple-system,"Apple SD Gothic Neo",sans-serif;padding-bottom:40px}
-header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 12px;border-bottom:1px solid var(--bd);z-index:5}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+:root{--navy:#10284a;--blue:#2257a8;--line:#e1e7f0;--sub:#5d6b80;--gold:#b08a4a;--acb:#dbe7ff;color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#1b2638;font:15px/1.5 "Pretendard",system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;padding-bottom:40px}
+header{position:sticky;top:0;background:var(--navy);color:#fff;border-bottom:3px solid var(--gold);padding:10px 12px;z-index:5}
 .hr{display:flex;justify-content:space-between;align-items:center;gap:8px}
-button{font:inherit;color:var(--tx)}
-.sm{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:6px 10px;font-size:14px}
-.pri{background:var(--ac);color:#fff;border-color:var(--ac)}
-.dg{color:var(--dg)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.sm{border:1px solid #c9d3e3;background:#fff;color:var(--navy);border-radius:10px;padding:6px 12px;font-size:14px;font-weight:600;min-height:38px}
+.pri{background:var(--blue);color:#fff;border-color:var(--blue)}.dg{color:#b42318}
 .wrap{padding:12px}
-.big{display:block;width:100%;text-align:left;border:1px solid var(--bd);background:var(--card);border-radius:14px;padding:16px;margin:10px 0;font-size:18px;font-weight:600}
-.big small{display:block;color:var(--mu);font-weight:400;font-size:14px}
-input{width:100%;font:inherit;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);margin:6px 0}
-h2{font-size:15px;color:var(--ac);margin:18px 2px 6px}
-.it{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px;margin:8px 0}
-.it.done{border-color:var(--ac)}
-.t{font-weight:600;margin-bottom:6px;font-size:15px}.t b{color:var(--ac)}
-.o{display:flex;gap:8px;width:100%;text-align:left;border:1px solid var(--bd);background:transparent;border-radius:10px;padding:9px 10px;margin:4px 0;font-size:14px}
-.o i{font-style:normal;font-weight:700;min-width:16px}
-.o.on{background:var(--acb);border-color:var(--ac)}
-.nt{border:1px solid var(--bd);background:transparent;border-radius:10px;padding:6px 14px;font-size:14px;margin-top:4px}
-.nt.on{background:var(--mu);color:var(--bg);border-color:var(--mu)}
-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
-td,th{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left;font-size:14px}
-td:last-child{text-align:right}
-.rec{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin:8px 0}
-.mu{color:var(--mu);font-size:13px}
-#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;display:none}
-</style></head><body>
-<div id="app"></div><div id="toast"></div>
+.big{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:16px;margin:10px 0;font-size:18px;font-weight:700;color:var(--navy)}
+.big small{display:block;color:var(--sub);font-weight:400;font-size:14px}
+.f{display:block;margin:8px 0;color:var(--sub);font-size:13px}
+.f input,.f select{display:block;width:100%;padding:10px;border:1px solid #c9d3e3;border-radius:10px;background:#fff;margin-top:4px;font-size:16px;color:#1b2638}
+h2{font-size:15px;color:var(--blue);margin:20px 2px 6px}
+.it{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;margin:8px 0}.it.d{border-color:var(--blue)}
+.t{font-weight:700;margin-bottom:6px;font-size:15px}.t b{color:var(--blue)}
+.o{display:flex;gap:8px;width:100%;text-align:left;border:1px solid var(--line);background:transparent;border-radius:10px;padding:9px 10px;margin:4px 0;font-size:14px}
+.o i{font-style:normal;font-weight:700;min-width:16px}.o.on{background:var(--acb);border-color:var(--blue)}
+.nt{border:1px solid var(--line);background:transparent;border-radius:10px;padding:6px 14px;font-size:14px;margin-top:4px}.nt.on{background:var(--sub);color:#fff}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+td,th{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}td:last-child{text-align:right}
+.x{overflow-x:auto}.cmp td,.cmp th{text-align:center;padding:6px 8px;white-space:nowrap}.cmp td:first-child,.cmp th:first-child{position:sticky;left:0;background:#f1f5fb;font-weight:700}
+.s0{background:#fde3e1}.s1{background:#fff1cc}.s2{background:#e3f0d4}.s3{background:#c3e4bb}.sn{color:#8a97ab}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}
+.mu{color:var(--sub);font-size:13px}
+svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:12px}svg text{font-size:12px;fill:#5d6b80}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1b2638;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;display:none}
+</style></head><body><div id="app"></div><div id="toast"></div>
 <script>
 var D=[[2,"SUP: 손을 중앙으로 가져와 다른 손의 손가락을 만진다","몸의 중앙으로 두 손을 가져가기 시작","두 손을 앞으로 가져가나 손가락을 잡지 못함",""],
 [6,"SUP: R 팔과 손이 정중선을 지나 앞의 물건을 만진다","정중선 쪽으로 뻗기 시작","뻗기는 하나 정중선을 넘지 못함",""],
@@ -101,76 +96,111 @@ var D=[[2,"SUP: 손을 중앙으로 가져와 다른 손의 손가락을 만진�
 [85,"STD, HOLDING 1 RAIL: 난간을 잡고 두발 교대로 4계단 내려간다","항상 같은 발로 2계단","4계단 내려가나 항상 같은 발은 아님",""],
 [86,"STD: 아무것도 잡지 않고 두발 교대로 4계단 올라간다","같은 발로 2계단","4계단 올라가나 항상 같은 발은 아님",""],
 [87,"STD: 아무것도 잡지 않고 두발 교대로 4계단 내려간다","같은 발로 2계단","4계단 내려가나 항상 같은 발은 아님",""],
-[88,"STD ON 15cm STEP: 두발을 동시에 뛰어 내려온다","뛰어내리나 넘어짐","넘어지지 않으려고 양손으로 바닥을 짚음",""]];var M={};D.forEach(function(d){M[d[0]]=d});
+[88,"STD ON 15cm STEP: 두발을 동시에 뛰어 내려온다","뛰어내리나 넘어짐","넘어지지 않으려고 양손으로 바닥을 짚음",""]];
+var M={};D.forEach(function(d){M[d[0]]=d});
 var S={1:[2,6,7,10,18,21,22,23,24,25,26,27,30,34,39],
 2:[6,7,18,23,24,25,26,27,30,31,32,34,35,36,39,40,41,42,43,44,45,46,48,52,65,66,67,68,69],
 3:[23,25,30,31,32,34,35,36,37,39,40,42,43,45,46,48,51,52,53,54,55,56,57,58,59,64,65,66,67,68,69,70,71,72,77,78,79,80,85],
 4:[23,57,58,60,61,62,63,67,73,74,75,76,77,80,81,82,83,84,85,86,87,88]};
+S[4]=[23,57,58,60,61,62,63,67,73,74,75,76,77,80,81,82,83,84,85,86,87,88];
 var AR=[["A. Lying & Rolling",1,17],["B. Sitting",18,37],["C. Crawling & Kneeling",38,51],["D. Standing",52,64],["E. Walking, Running & Jumping",65,88]];
-var st={view:"home",set:0,sc:{},name:"",date:"",rid:null},recs=[],db=null,uid=null,viewRec=null,delId=null;
-var app=document.getElementById("app");
-function kids(){try{return(JSON.parse(lget("gas-tracker-v1")||"{}").list||[]).map(function(c){return c.name})}catch(e){return[]}}
+var $=function(i){return document.getElementById(i)},app=$("app");
+var P=new URLSearchParams(location.search),CH=P.get("child")||"",MODE=P.get("mode")==="view"?"view":"eval";
+function today(){return new Date().toLocaleDateString("sv")}
+var st={view:MODE==="view"?"recs":"home",set:0,sc:{},date:today(),gm:"",g:"",lo:"",hi:"",rid:null,open:null,delc:null,rst:false};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function lget(k){try{return localStorage.getItem(k)}catch(e){return null}}
-function lset(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-function draft(){lset("gmfm66draft",JSON.stringify({set:st.set,sc:st.sc,name:st.name,date:st.date,rid:st.rid}))}
-function toast(t){var e=document.getElementById("toast");e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},1800)}
+function lset(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
+function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},1800)}
+function num(v){return v===""||v==null||isNaN(+v)?null:+v}
+function allRecs(){try{return JSON.parse(lget("gmfm66recs")||"[]")}catch(e){return[]}}
+function mine(){return allRecs().filter(function(r){return!CH||r.name===CH}).sort(function(a,b){return String(a.date||"").localeCompare(String(b.date||""))||((a.ts||0)-(b.ts||0))})}
+function getDraft(){try{var d=JSON.parse(lget("gmfm66draft")||"null");return d&&d.name===CH?d:null}catch(e){return null}}
+function saveDraft(){lset("gmfm66draft",JSON.stringify({name:CH,set:st.set,sc:st.sc,date:st.date,gm:st.gm,rid:st.rid,g:st.g,lo:st.lo,hi:st.hi}))}
+function clearDraft(){if(getDraft())try{localStorage.removeItem("gmfm66draft")}catch(e){}}
 function calc(set,sc){var t=0,m=0,d=0;S[set].forEach(function(n){var v=sc[n];if(v!==undefined)d++;if(v!=="N"){m+=3;if(typeof v==="number")t+=v}});return{t:t,m:m,d:d}}
-function path(){return"data/users/"+uid+"/records"}
-async function loadRecs(){
- if(db&&uid){try{var s=await db.collection(path()).get();recs=s.docs.map(function(d){var x=d.data()||{};x.id=d.id;try{x.sc=JSON.parse(x.sc)}catch(e){x.sc={}}return x});}catch(e){recs=[]}}
- else{try{recs=JSON.parse(lget("gmfm66recs")||"[]")}catch(e){recs=[]}}
- recs.sort(function(a,b){return(b.ts||0)-(a.ts||0)})}
-async function saveRec(){
- var c=calc(st.set,st.sc),id=st.rid||("r"+Date.now());st.rid=id;
- var o={name:st.name||"",date:st.date||"",set:st.set,sc:JSON.stringify(st.sc),t:c.t,m:c.m,ts:Date.now()};
- try{
-  if(db&&uid){await db.collection(path()).doc(id).set(o)}
-  else{var a=[];try{a=JSON.parse(lget("gmfm66recs")||"[]")}catch(e){}a=a.filter(function(x){return x.id!==id});var p=JSON.parse(JSON.stringify(o));p.id=id;p.sc=st.sc;a.push(p);lset("gmfm66recs",JSON.stringify(a))}
-  draft();toast(db&&uid?"저장했습니다":"이 기기에 저장했습니다")}catch(e){toast("저장하지 못했습니다. 다시 시도하세요")}}
-async function delRec(id){
- try{if(db&&uid){await db.collection(path()).doc(id).delete()}else{var a=JSON.parse(lget("gmfm66recs")||"[]").filter(function(x){return x.id!==id});lset("gmfm66recs",JSON.stringify(a))}}catch(e){toast("삭제하지 못했습니다")}
- delId=null;viewRec=null;await loadRecs();st.view="recs";render()}
-function go(v){st.view=v;window.scrollTo(0,0);render()}
-function pick(k){st.set=k;st.sc={};st.rid=null;draft();go("score")}
-function setSc(n,v){var y=window.scrollY;if(st.sc[n]===v)delete st.sc[n];else st.sc[n]=v;draft();render();window.scrollTo(0,y)}
-function newAsm(){st.set=0;st.sc={};st.rid=null;go("home")}
-async function openRecs(){await loadRecs();viewRec=null;delId=null;go("recs")}
-function edit(id){var r=recs.filter(function(x){return x.id===id})[0];if(!r)return;st.set=r.set;st.sc=r.sc;st.name=r.name;st.date=r.date;st.rid=r.id;draft();go("score")}
-function resetSc(){if(st.confirmReset){st.sc={};st.confirmReset=false;draft();render()}else{st.confirmReset=true;render()}}
-function itemTable(set,sc){var h='<table>';S[set].forEach(function(n){var v=sc[n];h+='<tr><td>'+n+'번</td><td>'+(v===undefined?"-":v==="N"?"NT":v)+'</td></tr>'});return h+'</table>'}
+function saveRec(){
+ var c=calc(st.set,st.sc),id=st.rid||("r"+Date.now()),a=allRecs().filter(function(x){return x.id!==id});
+ a.push({id:id,name:CH,date:st.date||today(),set:st.set,sc:st.sc,t:c.t,m:c.m,ts:Date.now(),gm:st.gm,g:st.g,lo:st.lo,hi:st.hi});
+ if(lset("gmfm66recs",JSON.stringify(a))){st.rid=id;saveDraft();toast("저장했습니다")}else toast("저장하지 못했습니다. 백업을 받아 두세요")}
 function areaTable(set,sc){var h='<table>';AR.forEach(function(a){var L=S[set].filter(function(n){return n>=a[1]&&n<=a[2]});if(!L.length)return;var s=0,m=0;L.forEach(function(n){var v=sc[n];if(v==="N")return;m+=3;if(typeof v==="number")s+=v});h+='<tr><td>'+a[0].charAt(0)+' ('+L.length+'문항)</td><td>'+s+' / '+m+'</td></tr>'});var c=calc(set,sc);return h+'<tr><th>합계</th><th style="text-align:right">'+c.t+' / '+c.m+'</th></tr></table>'}
-function render(){
- if(st.view==="home"){
-  var h='<div class="wrap"><h1 style="font-size:22px;margin:8px 0">GMFM-66 채점</h1><input id="nm" list="kids" placeholder="아동 이름 (선택)" autocomplete="off"><datalist id="kids">'+kids().map(function(k){return'<option value="'+esc(k)+'">'}).join("")+'</datalist><input id="dt" type="date"><p class="mu" style="margin:14px 0 0">Item Set을 먼저 선택하세요</p>';
-  [1,2,3,4].forEach(function(k){h+='<button class="big" onclick="pick('+k+')">Item Set '+k+'<small>'+S[k].length+'문항</small></button>'});
-  h+='<button class="big" onclick="openRecs()">저장된 기록 보기<small>이전 평가와 문항별 점수</small></button>';
-  var dr=null;try{dr=JSON.parse(lget("gmfm66draft")||"null")}catch(e){}
-  if(dr&&dr.set&&Object.keys(dr.sc||{}).length){h+='<button class="big" onclick="resume()">이어서 채점<small>Set '+dr.set+' · '+Object.keys(dr.sc).length+'문항 입력됨</small></button>'}
-  app.innerHTML=h+'</div>';
-  var n=document.getElementById("nm"),d=document.getElementById("dt");n.value=st.name||"";d.value=st.date||"";
-  n.oninput=function(){st.name=n.value};d.oninput=function(){st.date=d.value};return}
- if(st.view==="recs"){
-  var h='<header><div class="hr"><b>저장된 기록</b><button class="sm" onclick="go(\'home\')">처음으로</button></div></header><div class="wrap">';
-  if(viewRec){var r=viewRec;h+='<button class="sm" onclick="viewRec=null;delId=null;render()">← 목록</button><h2>'+esc(r.name||"이름 없음")+' · '+esc(r.date||"날짜 없음")+' · Set '+r.set+'</h2>'+areaTable(r.set,r.sc)+'<h2>문항별 점수</h2>'+itemTable(r.set,r.sc)+'<p style="display:flex;gap:8px;margin-top:14px"><button class="sm pri" onclick="edit(\''+esc(r.id)+'\')">이어서 수정</button>';
-   h+=delId===r.id?'<button class="sm dg" onclick="delRec(\''+esc(r.id)+'\')">정말 삭제</button>':'<button class="sm dg" onclick="delId=\''+esc(r.id)+'\';render()">삭제</button>';
-   h+='</p>'}
-  else if(!recs.length)h+='<p class="mu">저장된 기록이 없습니다. 채점 후 저장 버튼을 누르세요.</p>';
-  else recs.forEach(function(r){var tt=r.date||(r.ts?new Date(r.ts).toISOString().slice(0,10):"");h+='<button class="rec big" style="font-size:16px" onclick="viewRec=recs.filter(function(x){return x.id===\''+esc(r.id)+'\'})[0];render()">'+esc(r.name||"이름 없음")+' · Set '+r.set+'<small>'+esc(tt)+' · 합계 '+r.t+' / '+r.m+'</small></button>'});
-  h+='<p class="mu">'+(db&&uid?"계정에 저장됩니다.":"이 기기(브라우저)에만 저장됩니다.")+'</p></div>';app.innerHTML=h;return}
+function itemTable(set,sc){var h='<table>';S[set].forEach(function(n){var v=sc[n];h+='<tr><td>'+n+'번</td><td>'+(v===undefined?"-":v==="N"?"NT":v)+'</td></tr>'});return h+'</table>'}
+function chart(labels,vals,lo,hi,yl,yh){
+ var W=Math.max(300,Math.min(800,innerWidth-24)),n=labels.length,x=function(i){return 46+(n>1?i*(W-76)/(n-1):(W-76)/2)},y=function(v){return 170-(v-yl)/(yh-yl||1)*140};
+ var s='<svg viewBox="0 0 '+W+' 205" role="img">';
+ for(var k=0;k<=4;k++){var v=yl+(yh-yl)*k/4;s+='<line x1="38" x2="'+(W-10)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e3eaf4"/><text x="2" y="'+(y(v)+4)+'">'+(Math.round(v*10)/10)+'</text>'}
+ var prev=null;
+ vals.forEach(function(v,i){
+  var lb=labels[i];if(W<500&&n>4)lb=lb.slice(3);
+  s+='<text x="'+x(i)+'" y="196" text-anchor="middle">'+esc(lb)+'</text>';
+  if(v===null)return;
+  if(lo&&lo[i]!==null&&hi[i]!==null){var a=y(hi[i]),b=y(lo[i]);s+='<line x1="'+x(i)+'" x2="'+x(i)+'" y1="'+a+'" y2="'+b+'" stroke="#9db6dd" stroke-width="3"/><line x1="'+(x(i)-6)+'" x2="'+(x(i)+6)+'" y1="'+a+'" y2="'+a+'" stroke="#9db6dd" stroke-width="3"/><line x1="'+(x(i)-6)+'" x2="'+(x(i)+6)+'" y1="'+b+'" y2="'+b+'" stroke="#9db6dd" stroke-width="3"/>'}
+  if(prev)s+='<line x1="'+prev[0]+'" y1="'+prev[1]+'" x2="'+x(i)+'" y2="'+y(v)+'" stroke="#1f5fbf" stroke-width="3"/>';
+  prev=[x(i),y(v)];s+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="5" fill="#1f5fbf"/><text x="'+x(i)+'" y="'+(y(v)-9)+'" text-anchor="middle">'+(Math.round(v*10)/10)+'</text>'});
+ return s+'</svg>'}
+function head(t,b){return'<header><div class="hr"><b>'+t+'</b><span>'+(b||"")+'</span></div></header>'}
+function homeV(){
+ var h=head(esc(CH||"GMFM-66")+' · 평가하기')+'<div class="wrap"><label class="f">평가일<input type="date" data-f="date" value="'+esc(st.date)+'"></label>';
+ h+='<label class="f">GMFCS 단계 (선택)<select data-f="gm">'+["","I","II","III","IV","V"].map(function(v){return'<option value="'+v+'"'+(st.gm===v?' selected':'')+'>'+(v||"선택 안 함")+'</option>'}).join("")+'</select></label><p class="mu" style="margin:14px 0 0">Item Set을 선택하세요 (흐름도 결과)</p>';
+ [1,2,3,4].forEach(function(k){h+='<button class="big" data-a="pick" data-k="'+k+'">Item Set '+k+'<small>'+S[k].length+'문항</small></button>'});
+ var d=getDraft();if(d&&d.set&&Object.keys(d.sc||{}).length)h+='<button class="big" data-a="resume">이어서 채점<small>Set '+d.set+' · '+Object.keys(d.sc).length+'문항 입력됨</small></button>';
+ return h+'<button class="big" data-a="recs">저장된 기록 보기<small>그래프와 문항별 점수</small></button></div>'}
+function scoreV(){
  var ids=S[st.set],c=calc(st.set,st.sc);
- var h='<header><div class="hr"><b>Set '+st.set+' · '+c.d+'/'+ids.length+' · '+c.t+'점</b><span><button class="sm pri" onclick="saveRec()">저장</button> <button class="sm" onclick="go(\'home\')">나가기</button></span></div></header><div class="wrap">';
- if(st.name||st.date)h+='<div class="mu">'+esc(st.name)+' '+esc(st.date)+'</div>';
+ var h=head('Set '+st.set+' · '+c.d+'/'+ids.length+' · '+c.t+'점','<button class="sm pri" data-a="save">저장</button> <button class="sm" data-a="exit">나가기</button>')+'<div class="wrap"><div class="mu">'+esc(CH)+' · '+esc(st.date)+'</div>';
  AR.forEach(function(a){var L=ids.filter(function(n){return n>=a[1]&&n<=a[2]});if(!L.length)return;
   h+='<h2>'+a[0]+'</h2>';
   L.forEach(function(n){var d=M[n],v=st.sc[n];
-   h+='<div class="it'+(v!==undefined?' done':'')+'"><div class="t"><b>'+n+'.</b> '+d[1]+'</div>';
+   h+='<div class="it'+(v!==undefined?' d':'')+'"><div class="t"><b>'+n+'.</b> '+d[1]+'</div>';
    var q=["시작하지 못한다",d[2],d[3],d[4]||"완전히 수행"];
-   for(var i=0;i<4;i++)h+='<button class="o'+(v===i?' on':'')+'" onclick="setSc('+n+','+i+')"><i>'+i+'</i><span>'+q[i]+'</span></button>';
-   h+='<button class="nt'+(v==="N"?' on':'')+'" onclick="setSc('+n+',\'N\')">NT (미실시)</button></div>'})});
- h+='<h2>영역별 요약</h2>'+areaTable(st.set,st.sc)+'<h2>문항별 점수</h2>'+itemTable(st.set,st.sc);
- h+='<p style="display:flex;gap:8px;margin-top:14px"><button class="sm pri" style="flex:1;padding:12px" onclick="saveRec()">결과 저장</button><button class="sm dg" onclick="resetSc()">'+(st.confirmReset?'정말 초기화':'점수 초기화')+'</button></p><p class="mu">미채점은 0점으로 계산되고 NT는 분모에서 제외됩니다. GMFM-66 점수는 이 원점수를 GMAE 소프트웨어에 입력해 산출하세요.</p></div>';
- app.innerHTML=h}
-function resume(){var dr=JSON.parse(lget("gmfm66draft"));st.set=dr.set;st.sc=dr.sc;st.name=dr.name||"";st.date=dr.date||"";st.rid=dr.rid||null;go("score")}
+   for(var i=0;i<4;i++)h+='<button class="o'+(v===i?' on':'')+'" data-a="sc" data-n="'+n+'" data-v="'+i+'"><i>'+i+'</i><span>'+q[i]+'</span></button>';
+   h+='<button class="nt'+(v==="N"?' on':'')+'" data-a="sc" data-n="'+n+'" data-v="N">NT (미실시)</button></div>'})});
+ h+='<h2>영역별 요약</h2>'+areaTable(st.set,st.sc)+'<h2>GMAE 결과 입력 (선택)</h2><div class="card"><p class="mu" style="margin:0">GMAE 프로그램에서 계산한 값을 입력하세요. 나중에 기록 화면에서도 입력할 수 있습니다.</p><label class="f">GMFM-66 점수<input type="number" step="0.01" inputmode="decimal" data-f="g" value="'+esc(st.g)+'"></label><label class="f">95% 신뢰구간 하한<input type="number" step="0.01" inputmode="decimal" data-f="lo" value="'+esc(st.lo)+'"></label><label class="f">95% 신뢰구간 상한<input type="number" step="0.01" inputmode="decimal" data-f="hi" value="'+esc(st.hi)+'"></label></div>';
+ return h+'<p style="display:flex;gap:8px;margin-top:14px"><button class="sm pri" style="flex:1;min-height:48px" data-a="save">결과 저장</button><button class="sm dg" data-a="reset">'+(st.rst?'정말 초기화':'점수 초기화')+'</button></p><p class="mu">미채점은 0점, NT는 분모에서 제외됩니다.</p></div>'}
+function cmpTable(R){
+ var set={};R.forEach(function(r){S[r.set].forEach(function(n){set[n]=1})});
+ var ids=Object.keys(set).map(Number).sort(function(a,b){return a-b});
+ var h='<div class="x"><table class="cmp"><tr><th>문항</th>'+R.map(function(r){return'<th>'+esc((r.date||"").slice(2))+'</th>'}).join("")+'</tr>';
+ ids.forEach(function(n){h+='<tr><td>'+n+'</td>'+R.map(function(r){var v=S[r.set].indexOf(n)<0?undefined:r.sc[n];return v===undefined?'<td class="sn">·</td>':v==="N"?'<td class="sn">NT</td>':'<td class="s'+v+'">'+v+'</td>'}).join("")+'</tr>'});
+ return h+'</table></div><p class="mu">· 은 해당 평가의 Item Set에 없는 문항, 색이 진할수록 높은 점수입니다.</p>'}
+function detail(r){
+ var h='<button class="sm" data-a="back">← 목록</button><h2>'+esc(r.date)+' · Set '+r.set+(r.gm?' · GMFCS '+esc(r.gm):'')+'</h2>';
+ h+='<div class="card"><b>GMAE 결과</b>';
+ [["g","GMFM-66 점수"],["lo","95% 신뢰구간 하한"],["hi","95% 신뢰구간 상한"]].forEach(function(f){h+='<label class="f">'+f[1]+'<input type="number" step="0.01" inputmode="decimal" data-rf="'+f[0]+'" data-id="'+esc(r.id)+'" value="'+esc(r[f[0]])+'"></label>'});
+ h+='</div>'+areaTable(r.set,r.sc)+'<h2>문항별 점수</h2>'+itemTable(r.set,r.sc)+'<p style="display:flex;gap:8px;margin-top:14px"><button class="sm pri" data-a="edit" data-id="'+esc(r.id)+'">이어서 수정</button>';
+ h+=st.delc===r.id?'<button class="sm dg" data-a="delok" data-id="'+esc(r.id)+'">정말 삭제</button>':'<button class="sm dg" data-a="del" data-id="'+esc(r.id)+'">삭제</button>';
+ return h+'</p>'}
+function recsV(){
+ var R=mine(),h=head(esc(CH||"전체")+' · GMFM-66 결과',MODE==="eval"?'<button class="sm" data-a="home">평가하기</button>':"")+'<div class="wrap">';
+ if(st.open){var r=R.filter(function(x){return x.id===st.open})[0];if(r)return h+detail(r)+'</div>';st.open=null}
+ if(!R.length)return h+'<p class="mu">저장된 기록이 없습니다.</p></div>';
+ var lab=R.map(function(r){return r.date||""}),g=R.map(function(r){return num(r.g)}),lo=R.map(function(r){return num(r.lo)}),hi=R.map(function(r){return num(r.hi)});
+ h+='<h2>GMFM-66 점수 추이</h2>';
+ var gv=g.filter(function(v){return v!==null});
+ if(gv.length){var all=gv.concat(lo.filter(function(v){return v!==null}),hi.filter(function(v){return v!==null})),yl=Math.max(0,Math.floor((Math.min.apply(null,all)-5)/10)*10),yh=Math.min(100,Math.ceil((Math.max.apply(null,all)+5)/10)*10);if(yh<=yl)yh=yl+10;h+=chart(lab,g,lo,hi,yl,yh)+'<p class="mu">막대는 95% 신뢰구간입니다. 점수는 GMAE에서 계산한 값을 입력한 것입니다.</p>'}
+ else h+='<p class="mu">GMAE에서 얻은 GMFM-66 점수를 기록에 입력하면 그래프가 표시됩니다. 아래 기록을 눌러 입력하세요.</p>';
+ h+='<h2>원점수 비율 추이 (%)</h2>'+chart(lab,R.map(function(r){return r.m?Math.round(r.t/r.m*1000)/10:null}),null,null,0,100)+'<p class="mu">Item Set이 다르면 직접 비교하기 어렵습니다.</p><h2>기록 선택</h2>';
+ R.slice().reverse().forEach(function(r){h+='<button class="big" style="font-size:16px" data-a="open" data-id="'+esc(r.id)+'">'+esc(r.date)+' · Set '+r.set+'<small>GMFM-66 '+(num(r.g)===null?'미입력':esc(r.g)+(num(r.lo)!==null&&num(r.hi)!==null?' ('+esc(r.lo)+'~'+esc(r.hi)+')':''))+' · 원점수 '+r.t+'/'+r.m+'</small></button>'});
+ return h+'<h2>문항별 점수 비교</h2>'+cmpTable(R)+'</div>'}
+function render(){app.innerHTML=st.view==="home"?homeV():st.view==="score"?scoreV():recsV()}
+function go(v){st.view=v;st.rst=false;render();window.scrollTo(0,0)}
+app.onclick=function(e){
+ var b=e.target.closest("[data-a]");if(!b)return;var a=b.dataset.a,id=b.dataset.id;
+ if(a==="pick"){st.set=+b.dataset.k;st.sc={};st.rid=null;st.g=st.lo=st.hi="";saveDraft();go("score")}
+ else if(a==="resume"){var d=getDraft();st.set=d.set;st.sc=d.sc;st.date=d.date||today();st.gm=d.gm||"";st.rid=d.rid||null;st.g=d.g||"";st.lo=d.lo||"";st.hi=d.hi||"";go("score")}
+ else if(a==="sc"){var n=+b.dataset.n,v=b.dataset.v==="N"?"N":+b.dataset.v,y=window.scrollY;if(st.sc[n]===v)delete st.sc[n];else st.sc[n]=v;saveDraft();render();window.scrollTo(0,y)}
+ else if(a==="save")saveRec();
+ else if(a==="exit"){if(st.rid)clearDraft();st.set=0;st.sc={};st.rid=null;go(MODE==="view"?"recs":"home")}
+ else if(a==="reset"){var y2=window.scrollY;if(st.rst){st.sc={};st.rst=false;saveDraft()}else st.rst=true;render();window.scrollTo(0,y2)}
+ else if(a==="home")go("home");
+ else if(a==="recs"){st.open=null;go("recs")}
+ else if(a==="open"){st.open=id;st.delc=null;go("recs")}
+ else if(a==="back"){st.open=null;st.delc=null;go("recs")}
+ else if(a==="edit"){var r=allRecs().filter(function(x){return x.id===id})[0];if(!r)return;st.set=r.set;st.sc=r.sc;st.date=r.date;st.gm=r.gm||"";st.rid=r.id;st.g=r.g||"";st.lo=r.lo||"";st.hi=r.hi||"";saveDraft();go("score")}
+ else if(a==="del"){st.delc=id;render()}
+ else if(a==="delok"){lset("gmfm66recs",JSON.stringify(allRecs().filter(function(x){return x.id!==id})));st.delc=null;st.open=null;go("recs")}};
+app.onchange=function(e){var t=e.target;
+ if(t.dataset.f){st[t.dataset.f]=t.value;saveDraft()}
+ else if(t.dataset.rf){var a=allRecs();a.forEach(function(r){if(r.id===t.dataset.id)r[t.dataset.rf]=t.value});lset("gmfm66recs",JSON.stringify(a));toast("저장했습니다")}};
 render();
 </script></body></html>

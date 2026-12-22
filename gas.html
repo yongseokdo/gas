@@ -157,4 +157,5 @@ ${cards}<div class="card"><b>잘한 점</b><textarea data-k="good">${E(s.good)}<
 $("parent").onclick=()=>{const c=child();if(!c||!c.ses.length||!c.goals.length)return ask("평가 회차를 먼저 기록해 주세요.","info");ri=c.ses.length-1;report();document.body.classList.add("parent");scrollTo(0,0)};
 $("rep").onclick=e=>{if(e.target.id==="back"){document.body.classList.remove("parent");render()}};
 $("rep").onchange=e=>{if(e.target.id==="pick"){ri=+e.target.value;report()}else if(e.target.dataset.k){child().ses[ri][e.target.dataset.k]=e.target.value;save()}};
+if(location.hash==="#report")$("parent").click();
 </script></body></html>
